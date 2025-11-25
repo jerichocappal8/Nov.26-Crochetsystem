@@ -1,0 +1,89 @@
+.grid{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:16px
+}
+.box{
+    background:#fff;
+    border-radius:12px;
+    box-shadow:0 2px 10px rgba(0,0,0,.06);
+    padding:16px
+}
+.meta{
+    display:grid;
+    gap:8px
+}
+.pill{
+    display:inline-block;
+    padding:4px 8px;
+    border-radius:8px;
+    background:#f3f4f6
+}
+  
+.stats{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px
+}
+  
+.card{
+    background:#fff;
+    border:1px solid #e5e7eb;
+    border-radius:12px;
+    padding:12px;
+    text-align:center}
+
+.val{
+    font-size:26px;
+    font-weight:800
+}
+  
+table{
+    width:100%;
+    border-collapse:collapse
+}
+
+th,td{
+    padding:10px;
+    border-bottom:1px solid #eee;
+    text-align:left;
+    font-size:14px
+}
+
+.chip{
+    font-size:.78rem;
+    padding:4px 8px;
+    border-radius:999px;
+    display:inline-block
+}
+
+.chip-pending{
+    background:#fff6d8;
+    color:#9a7b00
+}
+
+.chip-shipped,.chip-in_transit,.chip-delivered{
+    background:#eaf2ff;
+    color:#2a5bd7
+}
+
+.chip-canceled,.chip-cancelled{
+    background:#ffe7e7;
+    color:#a72020
+}
+
+.row{
+    display:flex;
+    gap:8px
+}
+  .btn{
+    padding:6px 10px;
+    border-radius:8px;
+    background:#f3f4f6;
+    text-decoration:none
+}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.top input{width:280px;max-width:45vw;padding:9px 12px;border:1px solid #e5e7eb;border-radius:999px}
+label{font-size:12px;color:#6b7280}
+  input{width:100%;padding:10px;border:1px solid #e5e7eb;border-radius:10px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}

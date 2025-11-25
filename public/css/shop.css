@@ -1,0 +1,584 @@
+:root {
+    --bg: #f7f7f7;
+    --card: #fff;
+    --muted: #6b7280;
+    --accent: #10b981;
+    --shadow: 0 8px 28px rgba(11, 20, 40, 0.06);
+    --container-max: 1200px;
+    --sidebar-w: 260px;
+    --gap: 22px;
+    --radius: 14px;
+}
+
+/* Reset & base */
+* {
+    box-sizing: border-box;
+}
+html,
+body {
+    height: 100%;
+}
+body {
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica,
+        Arial, sans-serif;
+    color: #0f172a;
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+}
+
+.shop-wrap {
+    max-width: var(--container-max);
+    margin: 28px auto;
+    padding: 0 20px;
+}
+
+/* Title */
+.shop-title {
+    margin: 0 0 18px;
+    font-size: clamp(20px, 2.4vw, 28px);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+/* Two-column layout */
+.shop-grid {
+    display: grid;
+    grid-template-columns: var(--sidebar-w) 1fr;
+    gap: var(--gap);
+    align-items: start;
+}
+
+/* Sidebar */
+.sidebar {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    position: relative;
+}
+.sidebar h3 {
+    margin: 0 0 12px;
+    font-size: 1rem;
+    font-weight: 700;
+}
+.sidebar a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 10px;
+    color: #111827;
+    text-decoration: none;
+    margin-bottom: 8px;
+    transition: background 0.12s ease, transform 0.06s ease;
+}
+.sidebar a:hover {
+    background: rgba(16, 185, 129, 0.04);
+    transform: translateY(-1px);
+}
+.sidebar a.active {
+    background: rgba(16, 185, 129, 0.09);
+    color: var(--accent);
+    font-weight: 700;
+}
+
+/* Filters row */
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 16px;
+}
+.filters input[type="search"],
+.filters select,
+.filters button {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #e6e6e6;
+    background: #fff;
+    min-height: 44px;
+    font-size: 0.95rem;
+}
+.filters input[type="search"] {
+    min-width: 200px;
+    flex: 1 1 260px;
+}
+.filters select {
+    min-width: 150px;
+    flex: 0 0 180px;
+}
+.filters button {
+    background: var(--accent);
+    color: #fff;
+    border: 0;
+    cursor: pointer;
+}
+
+/* Reset */
+.btn-reset {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #e6e6e6;
+    background: #fff;
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Product grid */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+/* Product card */
+.card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 6px 18px rgba(11, 20, 40, 0.04);
+    color: inherit;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    min-height: 320px;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 36px rgba(11, 20, 40, 0.08);
+}
+.card.disabled {
+    opacity: 0.65;
+    pointer-events: none;
+    filter: grayscale(0.02);
+}
+
+/* Image */
+.img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border-radius: 10px;
+    background: #f3f4f6;
+    display: block;
+}
+
+/* Top row: name + price */
+.top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 10px;
+}
+.name {
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.2;
+    color: #0b1220;
+}
+.price {
+    font-weight: 800;
+    color: var(--accent);
+    white-space: nowrap;
+}
+
+/* Meta text */
+.muted {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-top: 8px;
+}
+
+/* Badge */
+.badge {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+.badge-in {
+    background: #e8f7ee;
+    color: #0b6b3a;
+}
+.badge-warn {
+    background: #fff7e6;
+    color: #7a4700;
+}
+.badge-out {
+    background: #fff0f0;
+    color: #a51e2a;
+    border: 1px solid rgba(165, 30, 42, 0.06);
+}
+
+/* Out text */
+.out-text {
+    color: #e0404f;
+    font-weight: 700;
+}
+
+/* Pagination */
+.pagination {
+    margin: 18px 0;
+    text-align: center;
+}
+
+/* Ratings + carousel tuning to avoid left-aligned long column */
+.ratings-carousel-wrap {
+    max-width: var(--container-max);
+    margin: 40px auto;
+    padding: 28px 18px;
+    box-sizing: border-box;
+}
+
+/* carousel layout */
+.review-carousel {
+    display: grid;
+    grid-template-columns: 56px 1fr 56px;
+    gap: 12px;
+    align-items: center;
+}
+.carousel-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    border: 1px solid #e6e6e6;
+    background: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 20px;
+}
+.carousel-viewport {
+    overflow: hidden;
+    width: 100%;
+    border-radius: 12px;
+}
+.carousel-track {
+    display: flex;
+    gap: 18px;
+    transition: transform 0.35s ease;
+    align-items: stretch;
+}
+
+/* review card constraints so they center nicely */
+.review-card {
+    flex: 0 0 32%; /* three per view */
+    max-width: 360px;
+    min-width: 260px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px;
+    box-shadow: 0 6px 16px rgba(11, 20, 40, 0.04);
+    box-sizing: border-box;
+}
+
+/* small pieces inside review */
+.review-stars {
+    color: #f6b400;
+    margin-bottom: 6px;
+    font-size: 1.05rem;
+}
+.review-author {
+    font-weight: 700;
+    display: block;
+    margin-bottom: 4px;
+}
+.review-product {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin-bottom: 8px;
+}
+.review-body {
+    color: #2b2b2b;
+    line-height: 1.45;
+    margin: 0;
+}
+
+/* dots */
+.carousel-dots {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 16px;
+}
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ddd;
+    border: 0;
+    cursor: pointer;
+}
+.dot.active {
+    background: #444;
+}
+
+/* THANKS hero - constrained & responsive */
+.thanks {
+    background: radial-gradient(
+            120% 120% at 80% 100%,
+            #4da6ff 0%,
+            rgba(77, 166, 255, 0.6) 35%,
+            rgba(255, 105, 180, 0.6) 60%,
+            #ff6aa2 100%
+        ),
+        linear-gradient(180deg, #b07cff 0%, #ff6aa2 100%);
+    color: #0d0d0d;
+    padding: clamp(48px, 10vw, 96px) 16px;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+.thanks__inner {
+    width: min(900px, 92vw);
+    margin: 0 auto;
+}
+.thanks__title {
+    font-family: "Playfair Display", serif;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    font-size: clamp(28px, 5vw, 44px);
+    color: #101010;
+    margin-bottom: 14px;
+}
+.thanks__intro {
+    font-family: "Poppins", sans-serif;
+    font-size: clamp(13px, 1.6vw, 16px);
+    color: rgba(16, 16, 16, 0.85);
+    font-style: italic;
+    line-height: 1.6;
+    margin: 6px auto 18px;
+}
+.thanks__quote {
+    font-family: "Poppins", sans-serif;
+    font-size: clamp(13px, 1.6vw, 16px);
+    color: rgba(16, 16, 16, 0.9);
+    line-height: 1.55;
+    margin-bottom: 26px;
+}
+
+/* follow icons */
+.thanks__icons {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+}
+.thanks__icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    padding: 6px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+/* Utilities */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ---------- Responsive breakpoints ---------- */
+
+/* Medium screens: slightly narrower sidebar */
+@media (max-width: 1100px) {
+    .shop-grid {
+        grid-template-columns: 220px 1fr;
+        gap: 18px;
+    }
+    .review-card {
+        flex: 0 0 45%;
+        min-width: 260px;
+    }
+    .carousel-track {
+        gap: 14px;
+    }
+}
+
+/* Mobile: sidebar becomes horizontal chips above content; filters stack; products tighten */
+@media (max-width: 900px) {
+    .shop-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    /* transform sidebar into horizontally scrollable chips */
+    .sidebar {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        padding: 10px;
+        overflow-x: auto;
+        white-space: nowrap;
+        border-radius: 12px;
+    }
+    .sidebar h3 {
+        display: none;
+    }
+    .sidebar a {
+        display: inline-flex;
+        align-items: center;
+        padding: 8px 12px;
+        margin: 0 8px 0 0;
+        border-radius: 999px;
+        background: transparent;
+        border: 1px solid rgba(0, 0, 0, 0.04);
+        flex: 0 0 auto;
+        font-size: 0.95rem;
+    }
+    .sidebar a.active {
+        background: rgba(16, 185, 129, 0.085);
+        color: var(--accent);
+        border-color: rgba(16, 185, 129, 0.12);
+    }
+
+    .filters {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 10px;
+        border-radius: 12px;
+    }
+    .filters input[type="search"],
+    .filters select {
+        width: 100%;
+        min-width: 0;
+    }
+    .filters button,
+    .btn-reset {
+        width: 100%;
+    }
+
+    .grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 12px;
+    }
+    .card {
+        min-height: unset;
+        padding: 10px;
+        border-radius: 12px;
+    }
+
+    /* carousel becomes single-column stacked reviews */
+    .review-carousel {
+        grid-template-columns: 40px 1fr 40px;
+        gap: 10px;
+    }
+    .carousel-viewport {
+        max-width: 100%;
+    }
+    .review-card {
+        flex: 0 0 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+    .carousel-btn {
+        width: 40px;
+        height: 40px;
+    }
+    .carousel-track {
+        gap: 12px;
+        padding: 8px 6px;
+    }
+}
+
+/* Very small phones */
+@media (max-width: 420px) {
+    .shop-wrap {
+        padding: 0 12px;
+    }
+    .shop-title {
+        font-size: 1.15rem;
+    }
+    .grid {
+        gap: 10px;
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    }
+    .name {
+        font-size: 0.95rem;
+    }
+    .price {
+        font-size: 0.95rem;
+    }
+    .thanks__icon {
+        width: 56px;
+        height: 56px;
+        padding: 6px;
+    }
+}
+@media (max-width: 480px) {
+    /* tighten the filters container */
+    .filters {
+        padding: 8px 8px;
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+
+    /* force compact, consistent heights */
+    .filters input[type="search"],
+    .filters select,
+    .filters button,
+    .btn-reset {
+        height: 44px; /* compact fixed height */
+        min-height: 44px;
+        padding: 8px 12px; /* smaller internal padding */
+        border-radius: 10px;
+        font-size: 0.95rem;
+        line-height: 1.1;
+        box-sizing: border-box;
+    }
+
+    /* prevent big flex growth that makes boxes huge */
+    .filters input[type="search"] {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+    .filters select {
+        flex: 0 0 140px;
+        max-width: 160px;
+    }
+    .filters button,
+    .btn-reset {
+        flex: 0 0 auto;
+        width: 100%;
+        display: block;
+    }
+
+    /* stack small controls sensibly when viewport is very narrow */
+    .filters {
+        display: grid;
+        grid-template-columns: 1fr 140px;
+        grid-auto-rows: 44px;
+        gap: 8px;
+        align-items: center;
+    }
+    /* make submit/reset full width under the two columns */
+    .filters button,
+    .btn-reset {
+        grid-column: 1 / -1;
+        margin: 0;
+    }
+
+    /* ensure product grid doesn't get pushed too far down by filter height */
+    .shop-wrap {
+        padding-top: 12px;
+    }
+
+    /* reduce oversized border radius/visual weight */
+    .sidebar,
+    .card {
+        border-radius: 10px;
+    }
+}

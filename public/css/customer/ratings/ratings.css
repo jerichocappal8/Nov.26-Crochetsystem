@@ -1,0 +1,91 @@
+:root {
+    line-height: 1;
+    border: none;
+}
+
+/* Strong, visible submit button */
+.btn-success {
+    background: var(--accent);
+    color: #fff;
+    padding: 0.62rem 0.95rem;
+    border-radius: 8px;
+    box-shadow: 0 6px 14px rgba(22, 163, 74, 0.12);
+}
+
+/* Secondary button style */
+.btn-secondary {
+    background: #eef2f6;
+    color: #111827;
+    padding: 0.56rem 0.9rem;
+    border-radius: 8px;
+}
+
+/* Overlay / modal */
+.rating-overlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    place-items: center;
+    background: rgba(2, 6, 23, 0.45);
+    z-index: 1050;
+}
+.rating-overlay[aria-hidden="false"] {
+    display: grid;
+}
+
+.rating-modal {
+    background: var(--card);
+    padding: 1.25rem 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+    min-width: 260px;
+    box-shadow: var(--shadow);
+}
+.modal-body h3 {
+    margin: 0.6rem 0 0.25rem;
+}
+.modal-body p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+/* spinner */
+.spinner {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto;
+    border-radius: 50%;
+    border: 5px solid rgba(0, 0, 0, 0.08);
+    border-top-color: var(--accent);
+    animation: spin 1s linear infinite;
+}
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+    .rating-card {
+        padding: 1.25rem;
+    }
+    .rating-title {
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .rating-card {
+        padding: 1rem;
+        border-radius: 10px;
+    }
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .form-actions .btn {
+        width: 100%;
+    }
+}

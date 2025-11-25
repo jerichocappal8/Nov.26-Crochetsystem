@@ -1,0 +1,263 @@
+/* Reset-ish */
+* {
+    box-sizing: border-box;
+}
+html,
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    font-family: "Georgia", serif;
+}
+
+/* Top banner and navbar */
+.top-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 36px;
+    line-height: 36px;
+    background-color: #f9f7c0;
+    text-align: center;
+    font-size: 14px;
+    z-index: 1001;
+}
+
+.navbar {
+    position: fixed;
+    top: 36px;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 64px;
+    padding: 0 16px;
+    border-bottom: 1px solid #ddd;
+    background-color: #fff;
+    z-index: 1000;
+}
+
+body {
+    padding-top: calc(36px + 64px);
+}
+
+/* Title centered */
+.navbar-title {
+    font-family: "playfair", serif;
+    font-weight: 400;
+    font-size: clamp(18px, 2.4vw + 8px, 28px);
+    letter-spacing: 1.5px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    white-space: nowrap;
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Menu icon (hamburger) */
+.menu-icon {
+    font-size: 24px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    color: #000;
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Right-side nav (desktop) */
+.nav-right {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+}
+
+/* Buttons / dropdown */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+.dropbtn {
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    background-color: #45a049;
+}
+.dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    background-color: #f9f9f9;
+    min-width: 160px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    z-index: 2;
+}
+.dropdown-content a,
+.dropdown-content button {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    background: white;
+    border: none;
+    width: 100%;
+    text-align: left;
+}
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+.dropdown:hover .dropbtn {
+    background-color: #0b6b3a;
+}
+
+.login-button {
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    background-color: #45a049;
+    color: #fff;
+}
+
+/* Cart button */
+.cart-button {
+    background-color: #45a049;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+/* Drawer overlay and drawer */
+.drawer-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 1500;
+    display: none;
+}
+.drawer-overlay.show {
+    display: block;
+}
+
+.side-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 280px;
+    max-width: 86%;
+    background: #fff;
+    box-shadow: 2px 0 16px rgba(0, 0, 0, 0.15);
+    transform: translateX(-100%);
+    transition: transform 220ms ease-in-out;
+    z-index: 1600;
+    display: flex;
+    flex-direction: column;
+}
+.side-drawer.open {
+    transform: translateX(0);
+}
+
+.drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid #eee;
+    background: #fff;
+}
+.drawer-close {
+    font-size: 28px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.drawer-nav {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 6px;
+    overflow-y: auto;
+}
+.drawer-nav a {
+    padding: 12px 14px;
+    text-decoration: none;
+    color: #111;
+    border-radius: 8px;
+    margin: 4px 8px;
+    font-size: 16px;
+}
+.drawer-nav a:hover {
+    background: #f4f4f4;
+}
+
+/* Mobile user area (hidden on desktop) */
+.mobile-user-area {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 10px;
+    border-top: 1px solid #eee;
+}
+.mobile-user-name {
+    display: block;
+    margin-bottom: 8px;
+    text-decoration: none;
+    color: #111;
+    font-weight: 600;
+}
+.mobile-logout-button {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: #45a049;
+    color: #fff;
+    border: none;
+}
+
+/* ---------- RESPONSIVE RULES ---------- */
+/* At widths <= 992px, hide right-side nav and show mobile user in drawer */
+@media (max-width: 992px) {
+    .nav-right {
+        display: none;
+    } /* hide desktop user & cart */
+    .mobile-user-area {
+        display: block;
+    } /* show mobile user inside drawer */
+
+    /* Make title left-aligned if you prefer (optional) */
+    .navbar-title {
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 18px;
+    }
+
+    /* Larger hit area for hamburger */
+    .menu-icon {
+        left: 12px;
+    }
+}
+
+/* Smallest devices: tighten up paddings */
+@media (max-width: 480px) {
+    .navbar-title {
+        font-size: 16px;
+    }
+    .menu-icon {
+        font-size: 22px;
+    }
+}

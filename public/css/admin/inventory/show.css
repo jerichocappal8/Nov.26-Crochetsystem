@@ -1,0 +1,280 @@
+:root {
+    --bg: #fff;
+    --radius-lg: 12px;
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    --border: #e5e7eb;
+    --muted: #6b7280;
+    --primary: #3b82f6;
+    --sidebar-width: 290px; /* keep in sync with your layout */
+    --sidebar-collapsed: 72px;
+}
+
+/* Desktop layout: keep content pushed right for sidebar */
+body {
+    padding-left: var(--sidebar-width);
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* card */
+.box,
+.ibox {
+    background: var(--bg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    padding: 16px;
+    overflow: visible; /* allow table wrapper scroll */
+}
+
+/* header row */
+.itop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+/* search pill */
+.isearch {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    border-radius: 999px;
+    min-width: 220px;
+}
+.isearch input {
+    width: 260px;
+    max-width: 40vw;
+    padding: 9px 12px;
+    border: 0;
+    background: transparent;
+    outline: none;
+}
+
+/* form controls */
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    font: inherit;
+}
+textarea {
+    min-height: 100px;
+}
+label {
+    font-size: 13px;
+    color: var(--muted);
+}
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid transparent;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    border-color: var(--primary);
+}
+
+/* grid & rows */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+.grid .full {
+    grid-column: 1/-1;
+}
+.row {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+/* table base */
+.table-wrap {
+    /* wrap to enable horizontal scroll on small screens */
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px; /* helps make columns keep tidy on desktop */
+}
+.table th,
+.table td {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+    font-size: 14px;
+}
+
+/* buttons and actions */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #f3f4f6;
+    color: inherit;
+}
+.btn-sm {
+    padding: 6px 10px;
+    font-size: 12px;
+    border-radius: 8px;
+}
+.btn-primary {
+    background: var(--primary);
+    color: #fff;
+}
+.btn-gray {
+    background: #f3f4f6;
+}
+
+/* actions group */
+.act {
+    display: flex;
+    gap: 8px;
+}
+.price {
+    white-space: nowrap;
+}
+
+/* ---------- RESPONSIVE RULES ---------- */
+
+/* Large tablet / small desktop: slightly shrink the left offset */
+@media (max-width: 1200px) {
+    :root {
+        --sidebar-width: 240px;
+    }
+    body {
+        padding-left: var(--sidebar-width);
+    }
+    .isearch input {
+        width: 200px;
+    }
+    .table {
+        min-width: 680px;
+    }
+}
+
+/* Tablet: collapse sidebar space so more room for content */
+@media (max-width: 980px) {
+    :root {
+        --sidebar-width: var(--sidebar-collapsed);
+    }
+    body {
+        padding-left: var(--sidebar-width);
+    }
+    .ibox {
+        padding: 14px;
+        margin: 0 12px;
+    }
+    .isearch {
+        min-width: 140px;
+    }
+    .isearch input {
+        width: 140px;
+        max-width: 40vw;
+    }
+    .table {
+        min-width: 640px;
+    }
+    .table th,
+    .table td {
+        padding: 12px 8px;
+        font-size: 13px;
+    }
+    .btn {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+}
+
+/* Phone: remove left offset (no sidebar), stack and allow scrolling */
+@media (max-width: 640px) {
+    body {
+        padding-left: 0;
+    }
+    .ibox {
+        margin: 12px;
+        padding: 12px;
+        border-radius: 10px;
+    }
+    .itop {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    .isearch {
+        width: 100%;
+        max-width: 100%;
+    }
+    .isearch input {
+        width: 100%;
+    }
+    .itop > .btn {
+        align-self: flex-end;
+    } /* keep Add button on the right */
+    .table-wrap {
+        margin-top: 6px;
+    } /* keep spacing */
+    .table {
+        min-width: 520px;
+        font-size: 13px;
+    }
+    .table th,
+    .table td {
+        padding: 10px 8px;
+        font-size: 13px;
+    }
+    .col-name {
+        max-width: 220px;
+    } /* shorter names in small screens */
+    .act {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 6px;
+    }
+    .btn-sm {
+        width: 76px;
+    }
+    .price {
+        white-space: normal;
+    } /* allow price to wrap if needed */
+}
+
+/* Very small phones */
+@media (max-width: 420px) {
+    .ibox {
+        padding: 10px;
+        margin: 8px;
+    }
+    .table {
+        min-width: 460px;
+    }
+    .btn-sm {
+        width: 100%;
+        padding: 8px 10px;
+    }
+    .act {
+        align-items: stretch;
+        width: 100%;
+    }
+    .act > * {
+        width: 100%;
+    } /* make edit/delete full width stacked buttons */
+}
